@@ -2,11 +2,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <div class="chat">
     <div class="chat-header">
-        <!-- <span>online</span> -->
+        <h3>P2P Chat</h3>
+        <span class="connection-status">
+            <span class="status-indicator disconnected"></span>
+            Connecting...
+        </span>
     </div>
-    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-body" id="chat-body" role="log" aria-live="polite" aria-label="Chat messages"></div>
     <div class="chat-footer">
-        <span contenteditable="true" role="textbox" id="chatInputText" placeholder="Type a message..."></span>
-        <button id="chatInputButton">Send</button>
+        <span 
+            contenteditable="true" 
+            role="textbox" 
+            id="chatInputText" 
+            aria-label="Type a message"
+            aria-multiline="true"
+            tabindex="0"></span>
+        <button id="chatInputButton" aria-label="Send message">Send</button>
     </div>
 </div>

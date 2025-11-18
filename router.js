@@ -1,3 +1,5 @@
+import { generateRandomString } from './js/utils.js';
+
 const loadFile = async (filename) => {
     try {
       const response = await fetch(`${filename}`);
@@ -7,15 +9,6 @@ const loadFile = async (filename) => {
     }
   };
 
-  const generateRandomString = (length) => {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjklmnpqrstuvwxyz23456789';
-    const randomBytes = new Uint8Array(length);
-    window.crypto.getRandomValues(randomBytes);
-    const randomChars = Array.from(randomBytes, byte => chars.charAt(byte % chars.length));
-    return randomChars.join('');
-}
-
-
 const router = async () => {
     const app = document.getElementById('app');
     const room = window.location.hash;
@@ -23,7 +16,8 @@ const router = async () => {
     if (validRoom) {
         const roomID = validRoom[0].substr(1);
         app.innerHTML = await loadFile('room.html');
-        import(`./comms.js`);
+        // Load comms.js as a module
+        await import('./comms.js');
     }
     else {
         // invalid room detected, generating new room
