@@ -19,9 +19,9 @@ const loadFile = async (filename) => {
 const router = async () => {
     const app = document.getElementById('app');
     const room = window.location.hash;
-    const validRoom = room.match(/^\#[A-Za-z0-9]{30}$/);
+    const validRoom = room.match(/^#([A-Za-z0-9]{30})(?:\/invite\/(.+))?$/);
     if (validRoom) {
-        const roomID = validRoom[0].substr(1);
+        const roomID = validRoom[1];
         app.innerHTML = await loadFile('room.html');
         import(`./comms.js`);
     }

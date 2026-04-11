@@ -1,12 +1,28 @@
 <link rel="stylesheet" href="static/room.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<div class="chat">
-    <div class="chat-header">
-        <!-- <span>online</span> -->
-    </div>
+<div class="room-shell">
+  <div id="p2p-handshake" class="p2p-handshake" aria-live="polite"></div>
+  <div class="chat">
+    <header class="chat-header">
+      <div class="p2p-conn-strip" role="status" aria-live="polite" aria-atomic="true">
+        <div class="p2p-conn" title="Your browser tab">
+          <span class="p2p-dot" id="p2p-dot-you" data-state="idle" aria-hidden="true"></span>
+          <span class="p2p-conn-label">You</span>
+        </div>
+        <div class="p2p-conn" title="Remote peer over WebRTC">
+          <span class="p2p-dot" id="p2p-dot-peer" data-state="idle" aria-hidden="true"></span>
+          <span class="p2p-conn-label">Peer</span>
+        </div>
+      </div>
+      <label class="chat-save-toggle" title="Save this thread in the browser under your peer's IP (from WebRTC stats). The guest sends saved history to the host once so both can see the same past messages.">
+        <span class="chat-save-toggle-label" id="chat-save-toggle-text">Save chat</span>
+        <input type="checkbox" id="chat-save-toggle" class="chat-save-toggle-input" role="switch" aria-checked="false" />
+      </label>
+    </header>
     <div class="chat-body" id="chat-body"></div>
     <div class="chat-footer">
-        <span contenteditable="true" role="textbox" id="chatInputText" placeholder="Type a message..."></span>
-        <button id="chatInputButton">Send</button>
+      <span contenteditable="true" role="textbox" id="chatInputText" data-placeholder="Message…"></span>
+      <button type="button" id="chatInputButton" class="chat-send-btn">Send</button>
     </div>
+  </div>
 </div>
